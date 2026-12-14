@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>TaskFlow</h1>
+                <p>Welcome, {{ username }}! Manage your daily tasks.</p>
+            </div>
+            <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+        </header>
+
+        <div class="task-stats">
+            <div class="stat-box">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Pending</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+            </div>
+        </div>
+
+        <div class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter a new task">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search tasks..." oninput="loadTasks()">
+            <select id="filterSelect" onchange="loadTasks()">
+                <option value="all">All Tasks</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+
+        <h2>My Tasks</h2>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
